@@ -27,7 +27,7 @@ export function HowItWorks() {
   ];
 
   return (
-    <section id="how-it-works" className="py-28 relative bg-[#0A0A0B] border-t border-[rgba(255,255,255,0.08)]">
+    <section id="how-it-works" className="py-28 relative bg-transparent border-t border-[rgba(255,255,255,0.08)]">
       <div className="max-w-6xl mx-auto px-6">
         
         {/* Section Header */}

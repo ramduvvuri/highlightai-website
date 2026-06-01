@@ -2,6 +2,7 @@
 
 import React, { useState, useEffect } from "react";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { Menu, X, ArrowRight } from "lucide-react";
 import { buttonVariants } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
@@ -9,6 +10,8 @@ import { cn } from "@/lib/utils";
 export function Header() {
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  const pathname = usePathname();
+  const isHome = pathname === "/";
 
   useEffect(() => {
     const handleScroll = () => {
@@ -45,17 +48,19 @@ export function Header() {
         </Link>
 
         {/* Desktop Navigation */}
-        <nav className="hidden md:flex items-center gap-8">
-          {navItems.map((item) => (
-            <Link
-              key={item.name}
-              href={item.href}
-              className="text-[#B8BCC4] hover:text-white text-xs font-medium tracking-wide transition-colors duration-200"
-            >
-              {item.name}
-            </Link>
-          ))}
-        </nav>
+        {isHome && (
+          <nav className="hidden md:flex items-center gap-8">
+            {navItems.map((item) => (
+              <Link
+                key={item.name}
+                href={item.href}
+                className="text-[#B8BCC4] hover:text-white text-xs font-medium tracking-wide transition-colors duration-200"
+              >
+                {item.name}
+              </Link>
+            ))}
+          </nav>
+        )}
 
         {/* Action Buttons */}
         <div className="hidden md:flex items-center gap-4">
@@ -71,7 +76,7 @@ export function Header() {
             Developer
           </a>
           <a
-            href="#hero"
+            href={isHome ? "#hero" : "/#hero"}
             className={cn(
               buttonVariants({ variant: "default" }),
               "bg-[#181B20] border border-[rgba(255,255,255,0.08)] hover:bg-[#1F2329] text-[#F3F4F6] font-semibold text-xs py-4 px-4 rounded-lg transition-all duration-300 group cursor-pointer"
@@ -94,19 +99,21 @@ export function Header() {
       {/* Mobile Menu */}
       {isMobileMenuOpen && (
         <div className="md:hidden fixed inset-x-0 top-[65px] bg-[#0A0A0B]/95 backdrop-blur-md border-b border-[rgba(255,255,255,0.08)] py-6 px-6 flex flex-col gap-6 animate-in fade-in slide-in-from-top-3 duration-250">
-          <nav className="flex flex-col gap-4">
-            {navItems.map((item) => (
-              <Link
-                key={item.name}
-                href={item.href}
-                className="text-[#B8BCC4] hover:text-white text-sm font-medium py-1"
-                onClick={() => setIsMobileMenuOpen(false)}
-              >
-                {item.name}
-              </Link>
-            ))}
-          </nav>
-          <div className="flex flex-col gap-3 pt-2">
+          {isHome && (
+            <nav className="flex flex-col gap-4">
+              {navItems.map((item) => (
+                <Link
+                  key={item.name}
+                  href={item.href}
+                  className="text-[#B8BCC4] hover:text-white text-sm font-medium py-1"
+                  onClick={() => setIsMobileMenuOpen(false)}
+                >
+                  {item.name}
+                </Link>
+              ))}
+            </nav>
+          )}
+          <div className={cn("flex flex-col gap-3", isHome ? "pt-2" : "pt-0")}>
             <a
               href="https://github.com/ramduvvuri"
               target="_blank"
@@ -119,7 +126,7 @@ export function Header() {
               Developer GitHub
             </a>
             <a
-              href="#hero"
+              href={isHome ? "#hero" : "/#hero"}
               onClick={() => setIsMobileMenuOpen(false)}
               className={cn(
                 buttonVariants({ variant: "default" }),

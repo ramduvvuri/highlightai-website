@@ -48,8 +48,16 @@ export function Hero() {
   return (
     <section
       id="hero"
-      className="relative min-h-[92vh] flex items-center justify-center pt-32 pb-16 overflow-hidden bg-[#0A0A0B]"
+      className="relative min-h-[92vh] flex items-center justify-center pt-32 pb-16 overflow-hidden bg-transparent"
     >
+      {/* Ambient AI Glows */}
+      <div className="absolute inset-0 z-0 pointer-events-none overflow-hidden">
+        {/* Glow 1: Muted Violet behind Hero text */}
+        <div className="absolute top-[10%] left-[-15%] w-[450px] h-[450px] rounded-full bg-violet-600/10 blur-[130px] animate-float-slow" />
+        {/* Glow 2: Deep Blue/Indigo behind Mockups */}
+        <div className="absolute top-[20%] right-[-10%] w-[550px] h-[550px] rounded-full bg-blue-600/12 blur-[150px] animate-float-reverse" />
+      </div>
+
       {/* Grid Mesh Backdrop */}
       <div className="absolute inset-0 z-0">
         <div className="absolute inset-0 grid-bg opacity-15 pointer-events-none" />
@@ -100,7 +108,7 @@ export function Hero() {
             >
               
               {/* Back Element: Base Mock Web Page (Highlight Selection) */}
-              <div className="absolute inset-0 w-full h-full mockup-window">
+              <div className="absolute inset-0 w-full h-full mockup-window shadow-[0_20px_50px_rgba(0,0,0,0.65),0_0_50px_rgba(139,92,246,0.03)]">
                 <div className="mockup-header">
                   <span className="mockup-dot" />
                   <span className="mockup-dot" />
@@ -124,7 +132,7 @@ export function Hero() {
               {/* Middle Layer Left: AI Explanation Card */}
               <motion.div
                 variants={card1Variants}
-                className="absolute top-[10%] -left-[12%] w-[55%] aspect-[1.1] rounded-xl border border-[rgba(255,255,255,0.08)] bg-[#101114]/95 shadow-2xl p-1 overflow-hidden"
+                className="absolute top-[10%] -left-[12%] w-[55%] aspect-[1.1] rounded-xl border border-[rgba(255,255,255,0.08)] bg-[#101114]/95 shadow-[0_15px_40px_rgba(0,0,0,0.6),0_0_30px_rgba(139,92,246,0.04)] p-1 overflow-hidden"
               >
                 <div className="w-full h-full relative rounded-lg overflow-hidden bg-zinc-950">
                   <Image
@@ -140,7 +148,7 @@ export function Hero() {
               {/* Front Layer Right: Saved Study Flashcards */}
               <motion.div
                 variants={card2Variants}
-                className="absolute -bottom-[6%] -right-[6%] w-[48%] aspect-[1.2] rounded-xl border border-[rgba(255,255,255,0.08)] bg-[#15171A]/95 shadow-2xl p-1 overflow-hidden"
+                className="absolute -bottom-[6%] -right-[6%] w-[48%] aspect-[1.2] rounded-xl border border-[rgba(255,255,255,0.08)] bg-[#15171A]/95 shadow-[0_15px_40px_rgba(0,0,0,0.6),0_0_30px_rgba(6,182,212,0.05)] p-1 overflow-hidden"
               >
                 <div className="w-full h-full relative rounded-lg overflow-hidden bg-zinc-950">
                   <Image
@@ -156,7 +164,7 @@ export function Hero() {
               {/* Floating Bottom Left: Settings Page mini configuration */}
               <motion.div
                 variants={card3Variants}
-                className="absolute -bottom-[8%] left-[8%] w-[40%] aspect-[1.3] rounded-xl border border-[rgba(255,255,255,0.08)] bg-[#181B20]/95 shadow-2xl p-1 overflow-hidden"
+                className="absolute -bottom-[8%] left-[8%] w-[40%] aspect-[1.3] rounded-xl border border-[rgba(255,255,255,0.08)] bg-[#181B20]/95 shadow-[0_15px_40px_rgba(0,0,0,0.6),0_0_30px_rgba(139,92,246,0.04)] p-1 overflow-hidden"
               >
                 <div className="w-full h-full relative rounded-lg overflow-hidden bg-zinc-950">
                   <Image

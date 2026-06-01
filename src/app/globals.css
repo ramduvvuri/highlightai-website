@@ -49,7 +49,7 @@
 }
 
 :root {
-  --background: #0A0A0B;
+  --background: #0A0B10;
   --foreground: #F3F4F6;
   --card: #101114;
   --card-foreground: #F3F4F6;
@@ -76,7 +76,7 @@
 }
 
 .dark {
-  --background: #0A0A0B;
+  --background: #0A0B10;
   --foreground: #F3F4F6;
   --card: #101114;
   --card-foreground: #F3F4F6;
@@ -102,7 +102,7 @@
     scrollbar-color: rgba(255, 255, 255, 0.08) transparent;
   }
   body {
-    @apply bg-[#0A0A0B] text-foreground antialiased selection:bg-white/10 selection:text-[#F3F4F6] overflow-x-hidden;
+    @apply bg-[#0A0B10] text-foreground antialiased selection:bg-white/10 selection:text-[#F3F4F6] overflow-x-hidden;
   }
   html {
     @apply scroll-smooth;
@@ -110,6 +110,37 @@
 }
 
 /* Custom premium styles (Linear + Raycast + Vercel aesthetic) */
+.dot-grid {
+  background-image: radial-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
+@keyframes float-slow {
+  0%, 100% {
+    transform: translateY(0px) scale(1);
+  }
+  50% {
+    transform: translateY(-20px) scale(1.05);
+  }
+}
+
+@keyframes float-reverse {
+  0%, 100% {
+    transform: translateY(0px) scale(1.05);
+  }
+  50% {
+    transform: translateY(20px) scale(1);
+  }
+}
+
+.animate-float-slow {
+  animation: float-slow 16s ease-in-out infinite;
+}
+
+.animate-float-reverse {
+  animation: float-reverse 22s ease-in-out infinite;
+}
+
 .glass-panel {
   background: rgba(16, 17, 20, 0.65);
   backdrop-filter: blur(12px);

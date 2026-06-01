@@ -13,6 +13,8 @@ interface ProductShowcaseItem {
   icon: React.ComponentType<{ className?: string }>;
   iconColor: string;
   mockUrl: string;
+  shadowClass: string;
+  glowColor: string;
 }
 
 export function Features() {
@@ -26,6 +28,8 @@ export function Features() {
       icon: Sparkles,
       iconColor: "text-neutral-300 bg-white/5 border-white/10",
       mockUrl: "nature.com/molecular-biology",
+      shadowClass: "shadow-[0_15px_45px_rgba(0,0,0,0.65),0_0_35px_rgba(255,255,255,0.03)] group-hover:shadow-[0_20px_50px_rgba(0,0,0,0.7),0_0_40px_rgba(255,255,255,0.06)]",
+      glowColor: "bg-white/5",
     },
     {
       badge: "02 / RETEND KNOWLEDGE",
@@ -36,6 +40,8 @@ export function Features() {
       icon: Brain,
       iconColor: "text-cyan-400 bg-cyan-500/5 border-cyan-500/10",
       mockUrl: "highlightai.app/study-decks",
+      shadowClass: "shadow-[0_15px_45px_rgba(0,0,0,0.65),0_0_35px_rgba(6,182,212,0.04)] group-hover:shadow-[0_20px_50px_rgba(0,0,0,0.7),0_0_40px_rgba(6,182,212,0.08)]",
+      glowColor: "bg-cyan-500/5",
     },
     {
       badge: "03 / RETRIEVE IDEAS",
@@ -46,6 +52,8 @@ export function Features() {
       icon: Clock,
       iconColor: "text-emerald-400 bg-emerald-500/5 border-emerald-500/10",
       mockUrl: "highlightai.app/semantic-history",
+      shadowClass: "shadow-[0_15px_45px_rgba(0,0,0,0.65),0_0_35px_rgba(16,185,129,0.04)] group-hover:shadow-[0_20px_50px_rgba(0,0,0,0.7),0_0_40px_rgba(16,185,129,0.08)]",
+      glowColor: "bg-emerald-500/5",
     },
     {
       badge: "04 / ORGANIZE RESEACH",
@@ -56,12 +64,20 @@ export function Features() {
       icon: Bookmark,
       iconColor: "text-amber-400 bg-amber-500/5 border-amber-500/10",
       mockUrl: "highlightai.app/collections",
+      shadowClass: "shadow-[0_15px_45px_rgba(0,0,0,0.65),0_0_35px_rgba(245,158,11,0.04)] group-hover:shadow-[0_20px_50px_rgba(0,0,0,0.7),0_0_40px_rgba(245,158,11,0.08)]",
+      glowColor: "bg-amber-500/5",
     },
   ];
 
   return (
-    <section id="features" className="py-32 relative bg-[#0A0A0B] border-t border-[rgba(255,255,255,0.08)]">
-      <div className="max-w-6xl mx-auto px-6">
+    <section id="features" className="py-32 relative bg-transparent border-t border-[rgba(255,255,255,0.08)]">
+      {/* Background Radial Glow */}
+      <div className="absolute inset-0 z-0 pointer-events-none overflow-hidden">
+        <div className="absolute top-[20%] left-[-10%] w-[500px] h-[500px] rounded-full bg-violet-600/5 blur-[140px]" />
+        <div className="absolute bottom-[20%] right-[-10%] w-[550px] h-[550px] rounded-full bg-blue-600/5 blur-[150px]" />
+      </div>
+
+      <div className="max-w-6xl mx-auto px-6 relative z-10">
         
         {/* Section Header */}
         <div className="max-w-xl mb-28 text-left space-y-3">
@@ -77,8 +93,8 @@ export function Features() {
           </p>
         </div>
 
-        {/* Alternate Showcase Rows */}
-        <div className="space-y-36">
+        {/* Alternate Showcase Rows inside custom container cards */}
+        <div className="space-y-16">
           {showcases.map((showcase, idx) => {
             const Icon = showcase.icon;
             const isOdd = idx % 2 !== 0;
@@ -90,13 +106,16 @@ export function Features() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, margin: "-100px" }}
                 transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
-                className={`grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center ${
+                className={`relative grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center p-8 lg:p-12 rounded-3xl border border-white/[0.03] bg-white/[0.01] hover:border-white/[0.07] hover:bg-white/[0.02] hover:shadow-[0_30px_60px_rgba(0,0,0,0.4)] transition-all duration-500 group ${
                   isOdd ? "lg:flex-row-reverse" : ""
                 }`}
               >
+                {/* Dynamic card background color bleed */}
+                <div className={`absolute inset-0 rounded-3xl opacity-0 group-hover:opacity-40 transition-opacity duration-500 blur-[80px] pointer-events-none -z-10 ${showcase.glowColor}`} />
+
                 {/* High Fidelity Browser Mockup Container */}
                 <div
-                  className={`lg:col-span-7 rounded-2xl bg-[#101114] border border-[rgba(255,255,255,0.08)] overflow-hidden shadow-2xl relative group ${
+                  className={`lg:col-span-7 rounded-2xl bg-[#101114] border border-[rgba(255,255,255,0.08)] overflow-hidden relative transition-all duration-500 ${showcase.shadowClass} ${
                     isOdd ? "lg:order-last" : ""
                   }`}
                 >
@@ -107,13 +126,13 @@ export function Features() {
                       <span className="w-2 h-2 rounded-full bg-white/10" />
                       <span className="w-2 h-2 rounded-full bg-white/10" />
                     </div>
-                    <div className="bg-[#0A0A0B] border border-white/5 px-3 py-0.5 rounded text-[9px] text-neutral-500 max-w-[180px] mx-auto truncate text-center font-mono">
+                    <div className="bg-[#0A0B10] border border-white/5 px-3 py-0.5 rounded text-[9px] text-neutral-500 max-w-[180px] mx-auto truncate text-center font-mono">
                       {showcase.mockUrl}
                     </div>
                   </div>
 
                   {/* Mockup Body with reflection */}
-                  <div className="aspect-[16/10] relative w-full bg-[#0A0A0B] p-4 flex items-center justify-center border-t border-[rgba(255,255,255,0.08)]">
+                  <div className="aspect-[16/10] relative w-full bg-[#0A0B10] p-4 flex items-center justify-center border-t border-[rgba(255,255,255,0.08)]">
                     <Image
                       src={showcase.src}
                       alt={showcase.title}

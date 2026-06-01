@@ -1,6 +1,9 @@
 import type { Metadata } from "next";
 import React from "react";
 import Link from "next/link";
+import { Header } from "@/components/header";
+import { Footer } from "@/components/footer";
+import { FloatingCTA } from "@/components/floating-cta";
 
 export const metadata: Metadata = {
   title: "Terms of Service – HighlightAI",
@@ -10,32 +13,15 @@ export const metadata: Metadata = {
 
 export default function TermsOfService() {
   return (
-    <div className="min-h-screen bg-[#0A0A0B] text-[#F3F4F6]">
-      {/* Header */}
-      <header className="border-b border-[rgba(255,255,255,0.08)] bg-[#0A0A0B]/80 backdrop-blur-md sticky top-0 z-50">
-        <div className="max-w-4xl mx-auto px-6 py-4 flex items-center justify-between">
-          <Link
-            href="/"
-            className="flex items-center gap-2.5 hover:opacity-80 transition-opacity"
-          >
-            <div className="w-7 h-7 rounded bg-gradient-to-tr from-neutral-700 to-neutral-500 border border-white/10 flex items-center justify-center font-bold text-xs text-white">
-              H
-            </div>
-            <span className="font-bold text-base text-white">
-              Highlight<span className="text-[#B8BCC4]">AI</span>
-            </span>
-          </Link>
-          <Link
-            href="/"
-            className="text-xs text-neutral-500 hover:text-neutral-300 transition-colors"
-          >
-            ← Back to Home
-          </Link>
-        </div>
-      </header>
+    <div className="relative min-h-screen flex flex-col justify-between overflow-x-hidden selection:bg-white/10 selection:text-[#F3F4F6]">
+      {/* Restrained Ambient Accents */}
+      <div className="absolute inset-0 z-0 pointer-events-none overflow-hidden">
+        <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[800px] h-[500px] bg-gradient-to-b from-white/[0.03] via-white/[0.005] to-transparent blur-[120px]" />
+      </div>
 
-      {/* Content */}
-      <main className="max-w-4xl mx-auto px-6 py-16">
+      <Header />
+
+      <main className="flex-1 w-full relative z-10 max-w-4xl mx-auto px-6 pt-32 pb-24 md:pt-40 md:pb-32">
         <div className="mb-12">
           <p className="text-[10px] font-bold text-neutral-500 uppercase tracking-widest mb-3">
             Legal
@@ -270,10 +256,10 @@ export default function TermsOfService() {
               <p className="text-xs mt-1">
                 Email:{" "}
                 <a
-                  href="mailto:privacy@highlightai.com"
+                  href="mailto:ramtejduvvuri24@gmail.com"
                   className="text-neutral-300 hover:text-white transition-colors underline underline-offset-2"
                 >
-                  privacy@highlightai.com
+                  ramtejduvvuri24@gmail.com
                 </a>
               </p>
               <p className="text-xs mt-1">
@@ -291,19 +277,10 @@ export default function TermsOfService() {
           </section>
         </article>
 
-        {/* Footer nav */}
-        <div className="mt-16 pt-8 border-t border-[rgba(255,255,255,0.08)] flex items-center justify-between text-xs text-neutral-500">
-          <Link href="/" className="hover:text-neutral-300 transition-colors">
-            ← Back to Home
-          </Link>
-          <Link
-            href="/privacy"
-            className="hover:text-neutral-300 transition-colors"
-          >
-            Privacy Policy →
-          </Link>
-        </div>
       </main>
+
+      <Footer />
+      <FloatingCTA />
     </div>
   );
 }

@@ -88,7 +88,7 @@ export function Screenshots() {
   };
 
   return (
-    <section id="screenshots" className="py-28 relative bg-[#0A0A0B] border-t border-[rgba(255,255,255,0.08)]">
+    <section id="screenshots" className="py-28 relative bg-transparent border-t border-[rgba(255,255,255,0.08)]">
       <div className="max-w-6xl mx-auto px-6">
         
         {/* Section Header */}
@@ -119,7 +119,7 @@ export function Screenshots() {
                   <span className="w-1.5 h-1.5 rounded-full bg-white/10" />
                   <span className="w-1.5 h-1.5 rounded-full bg-white/10" />
                   <span className="w-1.5 h-1.5 rounded-full bg-white/10" />
-                  <span className="bg-[#0A0A0B] border border-white/5 px-2.5 py-0.5 rounded text-[8px] text-neutral-500 max-w-[120px] truncate text-center font-mono ml-3">
+                  <span className="bg-[#0A0B10] border border-white/5 px-2.5 py-0.5 rounded text-[8px] text-neutral-500 max-w-[120px] truncate text-center font-mono ml-3">
                     {img.mockUrl}
                   </span>
                 </div>
@@ -162,7 +162,7 @@ export function Screenshots() {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             onClick={closeLightbox}
-            className="fixed inset-0 z-50 bg-[#0A0A0B]/95 flex flex-col items-center justify-center p-4 backdrop-blur-sm"
+            className="fixed inset-0 z-50 bg-[#0A0B10]/95 flex flex-col items-center justify-center p-4 backdrop-blur-sm"
           >
             {/* Close Button */}
             <button

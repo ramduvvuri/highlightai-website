@@ -6,7 +6,7 @@ import { GithubIcon, LinkedinIcon } from "./brand-icons";
 
 export function Footer() {
   return (
-    <footer className="border-t border-[rgba(255,255,255,0.08)] bg-[#0A0A0B] py-16">
+    <footer className="border-t border-[rgba(255,255,255,0.08)] bg-transparent py-16">
       <div className="max-w-6xl mx-auto px-6">
         
         {/* Footer Top */}

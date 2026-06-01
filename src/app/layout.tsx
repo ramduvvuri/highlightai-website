@@ -93,7 +93,9 @@ export default function RootLayout({
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
       </head>
-      <body className="bg-[#060608] text-neutral-100 antialiased min-h-screen flex flex-col no-scrollbar">
+      <body className="bg-[#0A0B10] text-neutral-100 antialiased min-h-screen flex flex-col no-scrollbar relative">
+        {/* Background Dot Grid */}
+        <div className="absolute inset-0 z-0 pointer-events-none dot-grid opacity-60" />
         {children}
       </body>
     </html>
